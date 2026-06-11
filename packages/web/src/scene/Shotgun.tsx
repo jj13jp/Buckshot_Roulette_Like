@@ -40,9 +40,9 @@ export function Shotgun() {
 
   return (
     <animated.group
-      position-x={0}
+      position-x={1}
       position-z={0.2}
-      position-y={kick.to((k) => 0.22 + k * 0.18)}
+      position-y={kick.to((k) => 0.36 + k * 0.18)}
       rotation-y={aim.rotY}
       rotation-z={kick.to((k) => k * 0.12)}
     >

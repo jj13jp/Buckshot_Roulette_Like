@@ -30,6 +30,12 @@ export interface ItemEvent {
   item: ItemType
 }
 
+/** ラウンド開始演出のためのイベント */
+export interface RoundEvent {
+  id: number
+  round: number
+}
+
 /**
  * ゲーム状態をUIに供給するストア。
  *
@@ -46,6 +52,8 @@ interface GameStore {
   shotEvent: ShotEvent | null
   /** 直近のアイテム使用イベント（演出用） */
   itemEvent: ItemEvent | null
+  /** ラウンド開始イベント（演出用） */
+  roundEvent: RoundEvent | null
 
   newGame: () => void
   playerShoot: (target: Target) => void
@@ -70,20 +78,24 @@ export const useGameStore = create<GameStore>((set, get) => ({
   lastDealerAction: null,
   shotEvent: null,
   itemEvent: null,
+  roundEvent: { id: 0, round: 1 },
 
   newGame: () =>
-    set({
+    set((s) => ({
       game: createGame(),
       lastDealerAction: null,
       shotEvent: null,
       itemEvent: null,
-    }),
+      roundEvent: { id: (s.roundEvent?.id ?? 0) + 1, round: 1 },
+    })),
 
   playerShoot: (target) => {
-    const { game, shotEvent } = get()
+    const { game, shotEvent, roundEvent } = get()
     if (game.phase !== 'player-turn') return
+    const nextGame = shoot(game, 'player', target)
+    const roundChanged = nextGame.round !== game.round
     set({
-      game: shoot(game, 'player', target),
+      game: nextGame,
       lastDealerAction: null,
       shotEvent: {
         id: (shotEvent?.id ?? 0) + 1,
@@ -92,6 +104,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
         victim: shotVictim('player', target),
         result: firedShell(game),
       },
+      ...(roundChanged && { roundEvent: { id: (roundEvent?.id ?? 0) + 1, round: nextGame.round } }),
     })
   },
 
@@ -109,9 +122,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
   },
 
   dealerStep: () => {
-    const { game, shotEvent, itemEvent } = get()
+    const { game, shotEvent, itemEvent, roundEvent } = get()
     if (game.phase !== 'dealer-turn') return
     const { state, action } = stepDealer(game)
+    const roundChanged = state.round !== game.round
     if (action.kind === 'shoot') {
       set({
         game: state,
@@ -123,6 +137,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
           victim: shotVictim('dealer', action.target),
           result: firedShell(game),
         },
+        ...(roundChanged && { roundEvent: { id: (roundEvent?.id ?? 0) + 1, round: state.round } }),
       })
     } else {
       set({
@@ -133,6 +148,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
           actor: 'dealer',
           item: action.item,
         },
+        ...(roundChanged && { roundEvent: { id: (roundEvent?.id ?? 0) + 1, round: state.round } }),
       })
     }
   },

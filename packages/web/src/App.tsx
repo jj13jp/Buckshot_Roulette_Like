@@ -6,6 +6,7 @@ import { DamageFlash } from '@/hud/DamageFlash'
 import { ItemBar } from '@/hud/ItemBar'
 import { ItemPopup } from '@/hud/ItemPopup'
 import { ResultOverlay } from '@/hud/ResultOverlay'
+import { RoundBanner } from '@/hud/RoundBanner'
 import { TurnBanner } from '@/hud/TurnBanner'
 import { playBlankShot, playHit, playItemUse, playLiveShot, unlockAudio } from '@/lib/audio'
 import { GameCanvas } from '@/scene/GameCanvas'
@@ -107,6 +108,7 @@ export default function App() {
       </div>
 
       {/* 演出オーバーレイ */}
+      <RoundBanner />
       <DamageFlash />
       <ItemPopup />
 

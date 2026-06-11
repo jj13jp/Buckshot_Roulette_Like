@@ -40,8 +40,8 @@ function startRound(
     loadInfo: { live, blank },
     knownNextShell: null,
     sawActive: false,
-    player: { hp: maxHp, maxHp, items: dealItems(rng, itemCount), cuffed: false },
-    dealer: { hp: maxHp, maxHp, items: dealItems(rng, itemCount), cuffed: false },
+    player: { hp: maxHp, maxHp, items: dealItems(rng, itemCount).slice(0, MAX_ITEMS), cuffed: false },
+    dealer: { hp: maxHp, maxHp, items: dealItems(rng, itemCount).slice(0, MAX_ITEMS), cuffed: false },
     log: [`ラウンド${round}開始（実弾${live} / 空砲${blank}）`],
     winner: null,
   }

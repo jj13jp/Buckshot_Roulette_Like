@@ -5,7 +5,6 @@ import { type Rng, randInt } from './rng'
 import { generateChamber } from './shells'
 import type { Actor, GameState, ItemType, Target } from './types'
 
-const WINS_NEEDED = 2
 const MAX_ITEMS = 8
 const ALL_ITEMS: ItemType[] = ['handcuffs', 'cigarette', 'beer', 'magnifier', 'saw']
 
@@ -88,9 +87,18 @@ function resolveRound(state: GameState, deadActor: Actor, rng: Rng): GameState {
     `ラウンド${state.round}は${winnerActor === 'player' ? 'プレイヤー' : 'ディーラー'}の勝利`,
   )
 
-  if (state.playerWins >= WINS_NEEDED || state.dealerWins >= WINS_NEEDED) {
+  // ディーラーが勝った → 即ゲームオーバー
+  if (winnerActor === 'dealer') {
     state.phase = 'game-over'
-    state.winner = state.playerWins >= WINS_NEEDED ? 'player' : 'dealer'
+    state.winner = 'dealer'
+    return state
+  }
+
+  // プレイヤーが全ラウンドを制覇
+  const maxRound = MAX_HP_BY_ROUND.length - 1
+  if (state.round >= maxRound) {
+    state.phase = 'game-over'
+    state.winner = 'player'
     return state
   }
 

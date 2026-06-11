@@ -1,0 +1,20 @@
+{
+  "name": "buckshot-roulette-like",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @bsr/web dev",
+    "build": "pnpm --filter @bsr/game-core build && pnpm --filter @bsr/web build",
+    "test": "pnpm --filter @bsr/game-core test",
+    "check": "biome check .",
+    "check:fix": "biome check --write .",
+    "format": "biome format --write ."
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.16"
+  }
+}

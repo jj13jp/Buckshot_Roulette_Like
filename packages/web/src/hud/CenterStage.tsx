@@ -47,7 +47,7 @@ export function CenterStage({ game, onShoot }: Props) {
               'no-select text-sm uppercase tracking-[0.3em] text-ash-text animate-flicker',
             )}
           >
-            ディーラーの手番…
+            ディーラーのターン…
           </div>
         )}
       </div>

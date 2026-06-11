@@ -24,7 +24,7 @@ export default function App() {
   const playerUseItem = useGameStore((s) => s.playerUseItem)
   const dealerStep = useGameStore((s) => s.dealerStep)
 
-  // ディーラーの手番を一定間隔で1手ずつ自動進行させる
+  // ディーラーのターンを一定間隔で1手ずつ自動進行させる
   useEffect(() => {
     if (game.phase !== 'dealer-turn') return
     const t = setTimeout(dealerStep, DEALER_STEP_DELAY)
@@ -64,7 +64,7 @@ export default function App() {
         <GameCanvas />
       </div>
 
-      {/* 手番バナー */}
+      {/* ターンバナー */}
       <TurnBanner phase={game.phase} />
 
       {/* 上部：ディーラー */}

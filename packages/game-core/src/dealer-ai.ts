@@ -35,7 +35,7 @@ export function decideDealerAction(state: GameState, rng: Rng): DealerAction {
     return { kind: 'item', item: 'magnifier' }
   }
 
-  // 4. 手錠でプレイヤーの手番を止める（たまに）
+  // 4. 手錠でプレイヤーのターンを止める（たまに）
   if (has('handcuffs') && !player.cuffed && rng() < 0.5) {
     return { kind: 'item', item: 'handcuffs' }
   }

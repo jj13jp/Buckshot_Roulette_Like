@@ -4,7 +4,7 @@ export type Shell = 'live' | 'blank'
 /** コアアイテム5種 */
 export type ItemType = 'handcuffs' | 'cigarette' | 'beer' | 'magnifier' | 'saw'
 
-/** 手番の所有者 */
+/** ターンの所有者 */
 export type Actor = 'player' | 'dealer'
 
 /** 撃つ対象 */
@@ -18,7 +18,7 @@ export interface Combatant {
   hp: number
   maxHp: number
   items: ItemType[]
-  /** 手錠で次の手番がスキップされる */
+  /** 手錠で次のターンがスキップされる */
   cuffed: boolean
 }
 

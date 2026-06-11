@@ -4,7 +4,7 @@ import { ITEM_META } from '@/lib/itemMeta'
 
 interface Props {
   items: ItemType[]
-  /** クリックで使用可能か（プレイヤーの手番のみ） */
+  /** クリックで使用可能か（プレイヤーのターンのみ） */
   interactive: boolean
   onUse?: (item: ItemType, index: number) => void
   /** バーの横並び方向（左寄せHUD or 右寄せHUD） */

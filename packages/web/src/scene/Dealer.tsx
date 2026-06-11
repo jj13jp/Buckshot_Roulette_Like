@@ -6,7 +6,7 @@ import { useGameStore } from '@/stores/gameStore'
 /**
  * テーブルの奥に座るディーラー。
  * ほぼ闇に沈んだシルエットで、赤く光る両目だけが見える。
- * ディーラーの手番では目の輝きが強まり、わずかに揺れる。
+ * ディーラーのターンでは目の輝きが強まり、わずかに揺れる。
  */
 export function Dealer() {
   const phase = useGameStore((s) => s.game.phase)
@@ -24,7 +24,7 @@ export function Dealer() {
     if (eyesR.current) {
       ;(eyesR.current.material as MeshStandardMaterial).emissiveIntensity = glow
     }
-    // 手番中はわずかに前後に揺れる（呼吸/威圧）
+    // ターン中はわずかに前後に揺れる（呼吸/威圧）
     if (body.current) {
       body.current.position.z = -2.4 + (active ? Math.sin(t * 2) * 0.04 : 0)
     }

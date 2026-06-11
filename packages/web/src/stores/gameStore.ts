@@ -58,7 +58,7 @@ interface GameStore {
   newGame: () => void
   playerShoot: (target: Target) => void
   playerUseItem: (item: ItemType) => void
-  /** ディーラーの手番を1手だけ進める（UIが間隔をあけて呼ぶ） */
+  /** ディーラーのターンを1手だけ進める（UIが間隔をあけて呼ぶ） */
   dealerStep: () => void
 }
 

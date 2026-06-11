@@ -52,7 +52,7 @@ export function applyItem(state: GameState, actor: Actor, item: ItemType): GameS
 
     case 'handcuffs':
       opponent.cuffed = true
-      next.log.push(`${who}は手錠で相手の手番を封じた`)
+      next.log.push(`${who}は手錠で相手のターンを封じた`)
       break
   }
 

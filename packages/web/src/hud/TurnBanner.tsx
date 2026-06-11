@@ -7,7 +7,7 @@ interface Props {
 
 /**
  * 画面上部中央に「YOUR TURN / DEALER'S TURN」を表示し、
- * 手番交代を一目で分かるようにする。
+ * ターン交代を一目で分かるようにする。
  */
 export function TurnBanner({ phase }: Props) {
   const turn =

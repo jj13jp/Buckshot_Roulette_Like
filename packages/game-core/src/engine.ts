@@ -64,13 +64,13 @@ function reloadChamber(state: GameState, rng: Rng): void {
   state.log.push(`再装填（実弾${live} / 空砲${blank}）`)
 }
 
-/** 手番を相手に渡す。相手がcuffedなら解除して手番を維持する。 */
+/** ターンを相手に渡す。相手がcuffedなら解除してターンを維持する。 */
 function passTurn(state: GameState, actor: Actor): void {
   const otherKey = actor === 'player' ? 'dealer' : 'player'
   const other = state[otherKey]
   if (other.cuffed) {
     other.cuffed = false
-    state.log.push(`${otherKey === 'player' ? 'プレイヤー' : 'ディーラー'}は手錠で手番をスキップ`)
+    state.log.push(`${otherKey === 'player' ? 'プレイヤー' : 'ディーラー'}は手錠でターンをスキップ`)
     state.phase = actor === 'player' ? 'player-turn' : 'dealer-turn'
   } else {
     state.phase = otherKey === 'player' ? 'player-turn' : 'dealer-turn'
@@ -197,7 +197,7 @@ export function stepDealer(
 }
 
 /**
- * ディーラーの手番が終わる（player-turn か game-over になる）まで一括実行する。
+ * ディーラーのターンが終わる（player-turn か game-over になる）まで一括実行する。
  * 無限ループ防止に上限を設ける。
  */
 export function playDealerTurn(state: GameState, rng: Rng = Math.random): GameState {

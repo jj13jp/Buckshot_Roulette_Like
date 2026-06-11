@@ -10,7 +10,7 @@ export const ITEM_META: Record<ItemType, ItemMeta> = {
   handcuffs: {
     label: '手錠',
     icon: '🔗',
-    description: '相手の次の手番をスキップさせる',
+    description: '相手の次のターンをスキップさせる',
   },
   cigarette: {
     label: 'タバコ',

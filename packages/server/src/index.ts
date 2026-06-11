@@ -15,24 +15,24 @@
  *   4. サーバー側で shoot() / useItem() を実行し、結果を送り返す
  *   5. ディーラーAI(dealer-ai)は PvP では不要、PvE モードでのみ stepDealer を使う
  */
-import { createGame, type GameState } from '@bsr/game-core'
+import { createGame, type GameState } from "@bsr/game-core"
 
 /** インテント（クライアント → サーバー）の型（将来の実装用） */
 export type ClientIntent =
-  | { type: 'shoot'; target: 'self' | 'opponent' }
-  | { type: 'use-item'; item: string }
+	| { type: "shoot"; target: "self" | "opponent" }
+	| { type: "use-item"; item: string }
 
 /** マッチの権威的状態（将来の実装用） */
 export interface Match {
-  id: string
-  state: GameState
-  players: [string, string]
+	id: string
+	state: GameState
+	players: [string, string]
 }
 
 /** プレースホルダ：新しいマッチを作る。 */
 export function createMatch(id: string, players: [string, string]): Match {
-  return { id, state: createGame(), players }
+	return { id, state: createGame(), players }
 }
 
 // 実際の WebSocket サーバーは未実装。
-console.log('[@bsr/server] stub — multiplayer not implemented yet')
+console.log("[@bsr/server] stub — multiplayer not implemented yet")

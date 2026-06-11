@@ -3,27 +3,27 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+	color-scheme: dark;
 }
 
 html,
 body,
 #root {
-  margin: 0;
-  height: 100%;
-  background: #000;
-  color: #e6edf3;
-  overflow: hidden;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	margin: 0;
+	height: 100%;
+	background: #000;
+	color: #e6edf3;
+	overflow: hidden;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* テキスト選択を無効化（ゲームUI） */
 .no-select {
-  user-select: none;
-  -webkit-user-select: none;
+	user-select: none;
+	-webkit-user-select: none;
 }
 
 /* 絵文字アイコンに確実に絵文字フォントを当てる */
 .emoji {
-  font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+	font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
 }

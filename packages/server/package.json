@@ -1,17 +1,17 @@
 {
-  "name": "@bsr/server",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "echo 'server is a stub for future multiplayer — not implemented yet'",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@bsr/game-core": "workspace:*"
-  },
-  "devDependencies": {
-    "@types/node": "^22.7.0",
-    "typescript": "^5.6.0"
-  }
+	"name": "@bsr/server",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "echo 'server is a stub for future multiplayer — not implemented yet'",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@bsr/game-core": "workspace:*"
+	},
+	"devDependencies": {
+		"@types/node": "^22.7.0",
+		"typescript": "^5.6.0"
+	}
 }

@@ -1,4 +1,4 @@
-import { Vector3 } from 'three'
+import { Vector3 } from "three"
 
 /** カメラの基準位置と注視点（GameCanvas と CameraShake で共有）。 */
 export const CAMERA_BASE = new Vector3(0, 3.1, 5.2)
